@@ -1,0 +1,89 @@
+
+{
+  "version": 1,
+  "author": "Groupe P07",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 120,
+      "left": 250,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -150,
+      "left": 250,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 100,
+      "left": -200,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 160,
+      "left": -200,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 100,
+      "left": -130,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 160,
+      "left": -130,
+      "attrs": {
+        "value": "1000"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+
+    ["esp:18", "servo1:PWM", "orange", []],
+    ["esp:5V", "servo1:V+", "red", []],
+    ["esp:GND.1", "servo1:GND", "black", []],
+
+    ["esp:21", "lcd1:SDA", "green", []],
+    ["esp:22", "lcd1:SCL", "blue", []],
+    ["esp:5V", "lcd1:VCC", "red", []],
+    ["esp:GND.1", "lcd1:GND", "black", []],
+
+    ["esp:26", "r1:1", "green", []],
+    ["r1:2", "ledGreen:A", "green", []],
+    ["ledGreen:C", "esp:GND.1", "black", []],
+
+    ["esp:27", "r2:1", "red", []],
+    ["r2:2", "ledRed:A", "red", []],
+    ["ledRed:C", "esp:GND.1", "black", []]
+  ],
+  "dependencies": {}
+}

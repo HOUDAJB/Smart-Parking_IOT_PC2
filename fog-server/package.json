@@ -1,0 +1,14 @@
+{
+  "name": "smart-parking-fog-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MQTT to WebSocket Fog gateway for Smart Parking Challenge I",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "mqtt": "^5.14.1",
+    "ws": "^8.18.3"
+  }
+}
